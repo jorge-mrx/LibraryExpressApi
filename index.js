@@ -1,3 +1,3 @@
-import bookshelf from "./models/books.js";
+import { getBooks, getBookById } from "./models/books.js"
 
-console.log(bookshelf)
+// console.log(getBookById(5))
