@@ -1,4 +1,4 @@
-import { findHighestId } from "../helpers/helperFunctions.js"
+import { getHighestId } from "../helpers/helperFunctions.js"
 
 let bookshelf = []
 
@@ -26,6 +26,10 @@ export function getBookById(id) {
 }
 
 export function createBook(name, autor, year) {
+    if (name && autor && year) {
+        const id = getHighestId(bookshelf) + 1;
+        const book = {id, name, autor, year}
+        bookshelf.push(book);
+        return book;
+    } else { return 'error' }
 }
-
-console.log(findHighestId(bookshelf));

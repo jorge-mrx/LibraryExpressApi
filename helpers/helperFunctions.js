@@ -1,4 +1,4 @@
-export function findHighestId(array) {
+export function getHighestId(array) {
     let highestId = 0
     array.map((el) => {
         if(highestId < el.id) {
