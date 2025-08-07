@@ -41,8 +41,20 @@ export function updateBook(id, name, autor, year) {
         if (name) { book.name = name }
         if (autor) { book.autor = autor }
         if (year) { book.year = year }
-        bookArrayIndex = bookshelf.findIndex(book => book.id == id)
+        bookArrayIndex = bookshelf.findIndex(book => book.id == id);
         bookshelf[bookArrayIndex] = book;
         return book;
     } else { return 'You must provide an id' }
+}
+ 
+export function deleteBook(id) {
+    if (id) {
+        const bookArrayIndex = bookshelf.findIndex(book => book.id == id);
+        delete bookshelf[bookArrayIndex];
+        bookshelf = bookshelf.filter(function( element ){
+            return element !== undefined
+        });
+        return 'book deleted'
+    } return 'you must provide an id'
+
 }
