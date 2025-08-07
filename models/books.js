@@ -1,3 +1,5 @@
+import { findHighestId } from "../helpers/helperFunctions.js"
+
 let bookshelf = []
 
 const b1 = { id: 1, name: "Catcher in the rye", autor: "J. D. Salinger", year: 1951 }
@@ -18,9 +20,12 @@ export function getBooks() {
 }
 
 export function getBookById(id) {
-    bookshelf.forEach((item) => {
-        console.log(item);
-    });
+    let book = bookshelf.find(book => book.id == id);
+    book ? book : book="book not found"
+    return book;
 }
 
-getBookById(5);
+export function createBook(name, autor, year) {
+}
+
+console.log(findHighestId(bookshelf));
