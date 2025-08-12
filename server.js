@@ -1,6 +1,8 @@
 import express from 'express';
 import { getBooks, getBookById, createBook, updateBook, deleteBook } from './models/books.js';
+import { createBookValidator } from './middleware/validations.js';
 const app = express();
+
 app.use(express.json())
 
 app.get("/api/getBooks", (req, res) => {
@@ -13,7 +15,7 @@ app.get("/api/getBooksById/:bookId", (req, res) => {
     res.json(book);
 })
 
-app.post("/api/createBook", (req, res) => {
+app.post("/api/createBook", createBookValidator, (req, res) => {
     const {name, autor, year} = req.body;
     const book = createBook(name, autor, year);
     res.json(book);
